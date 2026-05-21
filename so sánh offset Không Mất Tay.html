@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dò offset hex Avatr - Jerry Mod</title>
+    <style>
+        :root {
+            --bg-color: #060b13;
+            --container-bg: rgba(15, 23, 42, 0.8); 
+            --accent-cyan: #22d3ee; 
+            --accent-green: #34d399;
+            --accent-yellow: #fbbf24; 
+            --accent-magenta: #e879f9;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-color: rgba(34, 211, 238, 0.3);
+            --input-bg: rgba(5, 10, 20, 0.95);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background-color: var(--bg-color);
+            background-image: linear-gradient(rgba(6, 11, 19, 0.88), rgba(6, 11, 19, 0.88)), 
+                              url('https://images.squarespace-cdn.com/content/v1/53852033e4b0593452243d63/1603913076131-01LSOMK6M55O937A08NW/jerry_mouse.png'); 
+            background-position: center; background-repeat: no-repeat; background-size: cover; background-attachment: fixed;
+            color: var(--text-main); padding: 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--container-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            width: 100%; max-width: 1200px; border-radius: 16px; box-shadow: 0 0 30px rgba(34, 211, 238, 0.25);
+            border: 1px solid rgba(34, 211, 238, 0.2); overflow: hidden;
+        }
+
+        .banner { text-align: center; padding: 24px; background: rgba(5, 10, 20, 0.6); border-bottom: 3px solid var(--accent-cyan); }
+        .banner h1 {
+            font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-yellow));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px;
+        }
+        .banner .subtitle { color: var(--accent-green); font-weight: bold; font-size: 15px; }
+        .banner .contact { color: var(--accent-magenta); font-size: 13px; margin-top: 4px; }
+
+        .content { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; padding: 20px; }
+        @media (max-width: 768px) { .content { grid-template-columns: 1fr; } }
+
+        .section-title {
+            font-size: 14px; color: var(--accent-cyan); margin-bottom: 12px; text-transform: uppercase;
+            border-left: 4px solid var(--accent-cyan); padding-left: 8px; font-weight: bold;
+        }
+
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 11px; color: var(--accent-yellow); margin-bottom: 4px; font-weight: bold; }
+        textarea {
+            width: 100%; background-color: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 10px; border-radius: 8px; font-size: 11px; font-family: 'Courier New', Courier, monospace; resize: vertical;
+        }
+        textarea:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 10px rgba(34, 211, 238, 0.4); }
+
+        .config-box {
+            background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(34, 211, 238, 0.2);
+            padding: 12px; border-radius: 8px; margin-bottom: 15px; display: flex; gap: 20px;
+        }
+        .config-box label { display: inline-flex; align-items: center; gap: 6px; color: #fff; cursor: pointer; font-size: 12px; }
+
+        .output-box {
+            background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: 8px;
+            padding: 12px; font-family: 'Courier New', Courier, monospace; font-size: 11px;
+            white-space: pre-wrap; word-break: break-all; height: 540px; overflow-y: auto; color: #f1f5f9;
+        }
+
+        .hex-container { background-color: var(--input-bg); border: 1px dashed var(--accent-green); padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+        .hex-title { font-size: 12px; color: var(--accent-green); margin-bottom: 4px; font-weight: bold; }
+        .hex-value {
+            font-family: 'Courier New', Courier, monospace; font-size: 11px; color: #22d3ee; word-break: break-all;
+            background: rgba(30, 41, 59, 0.5); padding: 8px; border-radius: 6px; border: 1px solid rgba(34, 211, 238, 0.2);
+            cursor: pointer; user-select: all; max-height: 150px; overflow-y: auto;
+        }
+
+        .btn-group { grid-column: 1 / -1; display: flex; gap: 12px; padding: 0 20px 20px 20px; }
+        button {
+            flex: 1; padding: 14px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold;
+            cursor: pointer; transition: all 0.2s ease; color: #fff; display: flex; justify-content: center; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+        .btn-calc { background-color: #0284c7; border: 1px solid var(--accent-cyan); }
+        .btn-calc:hover { background-color: #0369a1; }
+        .btn-download { background-color: #059669; }
+        .btn-download:disabled { background-color: #334155; cursor: not-allowed; opacity: 0.3; }
+        .btn-clear { background-color: #475569; max-width: 130px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <h1>dò offset hex Avatar</h1>
+        <div class="subtitle">⚙ Tool By: Jerry Mod</div>
+        <div class="contact">✉ Telegram: @jerry19_05    |    Zalo : 0559376085</div>
+    </div>
+
+    <div class="content">
+        <div>
+            <div class="section-title">⚙ Cấu Hình Định Dạng Khớp File Game</div>
+            <div class="config-box">
+                <label>
+                    <input type="radio" name="rotOrder" value="XYZW" checked> Chuẩn 1: XYZW (Mặc định)
+                </label>
+                <label>
+                    <input type="radio" name="rotOrder" value="WXYZ"> Chuẩn 2: WXYZ (Dành cho file kén Hex)
+                </label>
+            </div>
+
+            <div class="section-title">📥 Danh Sách Khung Dán Dữ Liệu UMA</div>
+            
+            <div class="form-group">
+                <label>📋 KHUNG DÁN DỮ LIỆU 1 (bone_Left_Spine_Backpack - Chuẩn mẫu 1)</label>
+                <textarea class="raw-log-input" data-index="1" placeholder="Dán thông số bone_Left_Spine_Backpack vào đây..." style="height: 70px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>📋 KHUNG DÁN DỮ LIỆU 2 (bone_Head - Tự động bù '00' khớp Khung 1)</label>
+                <textarea class="raw-log-input" data-index="2" placeholder="Dán thông số bone_Head vào đây..." style="height: 70px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>📋 KHUNG DÁN DỮ LIỆU 3 (bone_Left_Spine_Weapon - Chuẩn mẫu 2)</label>
+                <textarea class="raw-log-input" data-index="3" placeholder="Dán thông số bone_Left_Spine_Weapon vào đây..." style="height: 70px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>📋 KHUNG DÁN DỮ LIỆU 4 (bone_Head - Tự động bù '00' khớp Khung 3)</label>
+                <textarea class="raw-log-input" data-index="4" placeholder="Dán thông số bone_Head vào đây..." style="height: 70px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>📋 KHUNG DÁN DỮ LIỆU 5 (Chạy Sạch Nguyên Bản - Xóa Bỏ Hoàn Toàn 00 Ở Đuôi)</label>
+                <textarea class="raw-log-input" data-index="5" placeholder="Dán thông số bone_Head gốc vào đây..." style="height: 70px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>📋 KHUNG DÁN DỮ LIỆU 6</label>
+                <textarea class="raw-log-input" data-index="6" placeholder="Dán thông số bộ phận thứ 6 vào đây..." style="height: 70px;"></textarea>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: flex-start;">
+            <div class="section-title">📌 Chuỗi Mã HEX Kết Quả Hàng Loạt</div>
+            <div class="hex-container">
+                <div class="hex-title">Hex ghép liền (Chạm để sao chép tất cả):</div>
+                <div id="hexOutputBox" class="hex-value">Chưa có dữ liệu phân tích</div>
+            </div>
+
+            <div class="section-title">🖥 Chi Tiết Cấu Trúc Quy Đổi</div>
+            <div id="structureDetailLog" class="output-box">Hệ thống sẵn sàng. Hãy chọn chuẩn định dạng, dán dữ liệu và bấm nút tính...</div>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-clear" onclick="clearAllFields()">Xóa hết</button>
+        <button class="btn-calc" onclick="processAllLogs()">⚡ Phân Tích & Dò Offset</button>
+        <button class="btn-download" id="downloadOffsetBtn" onclick="downloadAllOffsetsResult()" disabled>💾 Tải Về File Offset (.txt)</button>
+    </div>
+</div>
+
+<script>
+    let finalHexSummaryText = "";
+    let finalLogSummaryText = "";
+
+    function parseSingleLogText(content) {
+        if (!content.trim()) return null;
+
+        let p = {x: null, y: null, z: null};
+        let r = {x: null, y: null, z: null, w: null};
+        let s = {x: null, y: null, z: null};
+        let name = null, hash = null, parent = null;
+        let currentBlock = null;
+
+        const lines = content.split('\n');
+        lines.forEach(rawLine => {
+            let line = rawLine.replace(/^[0-9]\s+/, "").replace(/•/g, "0").trim();
+            let low = line.toLowerCase();
+
+            if (low.includes("vector3f position")) { currentBlock = "pos"; return; }
+            if (low.includes("quaternionf rotation")) { currentBlock = "rot"; return; }
+            if (low.includes("vector3f scale")) { currentBlock = "scale"; return; }
+
+            let matchName = line.match(/\bstring\s+name\s*=\s*"([^"]*)"/i);
+            if (matchName) { name = matchName[1]; currentBlock = null; return; }
+
+            let matchHash = line.match(/\bint\s+hash\s*=\s*([+-]?\d+)/i);
+            if (matchHash) { hash = parseInt(matchHash[1], 10); currentBlock = null; return; }
+            let matchParent = line.match(/\bint\s+parent\s*=\s*([+-]?\d+)/i);
+            if (matchParent) { parent = parseInt(matchParent[1], 10); currentBlock = null; return; }
+
+            let matchFloat = line.match(/\bfloat\s+([xyzw])\s*=\s*(.+)$/i);
+            if (matchFloat && currentBlock) {
+                let axis = matchFloat[1].toLowerCase();
+                let numStr = matchFloat[2].trim().replace(/,/g, '.').replace(/\s+/g, '');
+                numStr = numStr.replace(/^([+-]?\d+(?:\.\d+)?)([+-]\d+)$/, "$1E$2");
+                numStr = numStr.replace(/^([+-]?\d+(?:\.\d+)?)[eE](\d+)$/, "$1E+$2");
+                let val = parseFloat(numStr);
+
+                if (!isNaN(val)) {
+                    if (currentBlock === "pos") p[axis] = val;
+                    else if (currentBlock === "rot") r[axis] = val;
+                    else if (currentBlock === "scale") s[axis] = val;
+                }
+            }
+        });
+
+        let missing = [];
+        ["x", "y", "z"].forEach(k => { if(p[k] === null) missing.push(`position.${k}`); });
+        ["x", "y", "z", "w"].forEach(k => { if(r[k] === null) missing.push(`rotation.${k}`); });
+        ["x", "y", "z"].forEach(k => { if(s[k] === null) missing.push(`scale.${k}`); });
+        if(name === null) missing.push("name");
+        if(hash === null) missing.push("hash");
+        if(parent === null) missing.push("parent");
+
+        if(missing.length > 0) return { error: "Thiếu: " + missing.join(", ") };
+        return { p, r, s, name, hash, parent };
+    }
+
+    function float32ToHexStr(v) {
+        const buffer = new ArrayBuffer(4);
+        new DataView(buffer).setFloat32(0, parseFloat(v), true);
+        return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join("");
+    }
+
+    function int32ToHexStr(v) {
+        const buffer = new ArrayBuffer(4);
+        new DataView(buffer).setInt32(0, parseInt(v, 10), true);
+        return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join("");
+    }
+
+    function asciiStrToHexStr(text) {
+        let hex = "";
+        for (let i = 0; i < text.length; i++) {
+            let code = text.charCodeAt(i);
+            if (code < 128) hex += code.toString(16).toUpperCase().padStart(2, '0');
+        }
+        return hex;
+    }
+
+    // FIX LỖI ALIGNMENT TẠI ĐÂY: Nếu độ dài chia hết cho 4, diff sẽ bằng 0 (không tự chèn bừa bãi byte 00)
+    function getUnityAlignedHex(nameStr) {
+        let rawHex = asciiStrToHexStr(nameStr);
+        let currentBytes = rawHex.length / 2;
+        let paddedBytes = Math.ceil(currentBytes / 4) * 4; 
+        let diff = paddedBytes - currentBytes;
+        return {
+            pureHex: rawHex,
+            separator: "00".repeat(diff), 
+            totalLen: paddedBytes
+        };
+    }
+
+    function processAllLogs() {
+        const rotOrder = document.querySelector('input[name="rotOrder"]:checked').value;
+        const inputs = document.querySelectorAll('.raw-log-input');
+        let parsedResults = {};
+        let filledCount = 0;
+
+        inputs.forEach(input => {
+            const content = input.value;
+            const idx = parseInt(input.getAttribute('data-index'), 10);
+            if (!content.trim()) return;
+            filledCount++;
+            
+            const result = parseSingleLogText(content);
+            if (result) parsedResults[idx] = result;
+        });
+
+        if (filledCount === 0) {
+            alert("Vui lòng dán log vào ít nhất một ô!");
+            return;
+        }
+
+        let totalHexArr = [];
+        let totalLogArr = [];
+
+        for (let idx = 1; idx <= 6; idx++) {
+            if (!parsedResults[idx]) continue;
+
+            let result = parsedResults[idx];
+            if (result.error) {
+                totalLogArr.push(`❌ KHUNG ${idx}: Lỗi (${result.error})`);
+                continue;
+            }
+
+            let p_x = float32ToHexStr(result.p.x);
+            let p_y = float32ToHexStr(result.p.y);
+            let p_z = float32ToHexStr(result.p.z);
+            
+            let r_x, r_y, r_z, r_w;
+            if (rotOrder === "WXYZ") {
+                r_x = float32ToHexStr(result.r.w); 
+                r_y = float32ToHexStr(result.r.x);
+                r_z = float32ToHexStr(result.r.y);
+                r_w = float32ToHexStr(result.r.z);
+            } else {
+                r_x = float32ToHexStr(result.r.x); 
+                r_y = float32ToHexStr(result.r.y);
+                r_z = float32ToHexStr(result.r.z);
+                r_w = float32ToHexStr(result.r.w);
+            }
+
+            let s_x = float32ToHexStr(result.s.x);
+            let s_y = float32ToHexStr(result.s.y);
+            let s_z = float32ToHexStr(result.s.z);
+            
+            let nameAlignData = getUnityAlignedHex(result.name);
+            let nameHex = int32ToHexStr(result.name.length) + nameAlignData.pureHex;
+            let separatorHex = nameAlignData.separator;
+            
+            let hashHex = int32ToHexStr(result.hash);
+            let parentHex = int32ToHexStr(result.parent);
+
+            let noteText = "";
+
+            // Xử lý Cặp 1 (Khung 1 & Khung 2)
+            if (idx === 2 && parsedResults[1] && !parsedResults[1].error) {
+                let k1 = parsedResults[1];
+                let k1_align = getUnityAlignedHex(k1.name);
+                let k1_nameHex = int32ToHexStr(k1.name.length) + k1_align.pureHex;
+                let k1_total_bytes = (k1_nameHex.length + k1_align.separator.length) / 2;
+
+                let base_align = getUnityAlignedHex(result.name);
+                let base_nameHex = int32ToHexStr(result.name.length) + base_align.pureHex;
+                let current_bytes = (base_nameHex.length + base_align.separator.length) / 2;
+
+                if (k1_total_bytes > current_bytes) {
+                    let byteDiff = k1_total_bytes - current_bytes;
+                    separatorHex = base_align.separator + "00".repeat(byteDiff);
+                    let final_content_bytes = (base_nameHex.substring(8).length + separatorHex.length) / 2;
+                    nameHex = int32ToHexStr(final_content_bytes) + base_nameHex.substring(8);
+                    noteText = `[Cặp 1: Khớp byte chuẩn xác theo Khung 1]`;
+                }
+            } 
+            // Xử lý Cặp 2 (Khung 3 & Khung 4)
+            else if (idx === 4 && parsedResults[3] && !parsedResults[3].error) {
+                let k3 = parsedResults[3];
+                let k3_align = getUnityAlignedHex(k3.name);
+                let k3_nameHex = int32ToHexStr(k3.name.length) + k3_align.pureHex;
+                let k3_total_bytes = (k3_nameHex.length + k3_align.separator.length) / 2;
+
+                let base_align = getUnityAlignedHex(result.name);
+                let base_nameHex = int32ToHexStr(result.name.length) + base_align.pureHex;
+                let current_bytes = (base_nameHex.length + base_align.separator.length) / 2;
+
+                if (k3_total_bytes > current_bytes) {
+                    let byteDiff = k3_total_bytes - current_bytes;
+                    separatorHex = base_align.separator + "00".repeat(byteDiff);
+                    let final_content_bytes = (base_nameHex.substring(8).length + separatorHex.length) / 2;
+                    nameHex = int32ToHexStr(final_content_bytes) + base_nameHex.substring(8);
+                    noteText = `[Cặp 2: Khớp byte chuẩn xác theo Khung 3]`;
+                }
+            }
+            else if (idx === 5) {
+                noteText = `[Khung 5: Sạch 100% nguyên bản]`;
+            }
+
+            let hexParts = [p_x, p_y, p_z, r_x, r_y, r_z, r_w, s_x, s_y, s_z, nameHex, separatorHex, hashHex, parentHex];
+            let singleHexStr = hexParts.join("");
+            totalHexArr.push(singleHexStr);
+
+            totalLogArr.push(
+                `================ KHUNG ${idx} (${result.name}) ================\n` +
+                `🧩 Trạng thái: ${noteText || 'Bình thường'}\n` +
+                `position.x = ${result.p.x} -> ${p_x}\n` +
+                `position.y = ${result.p.y} -> ${p_y}\n` +
+                `position.z = ${result.p.z} -> ${p_z}\n` +
+                `rotation   = [${rotOrder}] -> ${r_x}${r_y}${r_z}${r_w}\n` +
+                `scale.x    = ${result.s.x} -> ${s_x}\n` +
+                `name       = ${result.name} -> ${nameHex}\n` +
+                `separator  = ${separatorHex || '(none)'}\n` +
+                `hash       = ${hashHex} | parent = ${parentHex}\n\n` +
+                `📌 Hex ghép liền (${singleHexStr.length / 2} bytes):\n${singleHexStr}\n`
+            );
+        }
+
+        finalHexSummaryText = totalHexArr.join("\n");
+        
+        // ĐỒNG BỘ HOÀN TOÀN: Gán log đầy đủ vào đây để sửa lỗi không bấm tải về được
+        finalLogSummaryText = totalLogArr.join("\n");
+
+        document.getElementById('hexOutputBox').innerText = finalHexSummaryText || "Không có mã Hex";
+        document.getElementById('structureDetailLog').innerText = finalLogSummaryText + "\n[ ✓ ] Hoàn tất quy đổi!";
+        document.getElementById('downloadOffsetBtn').disabled = totalHexArr.length === 0;
+    }
+
+    function downloadAllOffsetsResult() {
+        if (!finalLogSummaryText) return;
+        
+        let fileLines = [
+            "dò offset hex Avatr - Jerry Mod",
+            "=========================================",
+            finalLogSummaryText,
+            "\n================ DANH SÁCH HEX TỔNG HỢP ================",
+            finalHexSummaryText
+        ];
+        const blob = new Blob([fileLines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = "avatar_offset_result.txt";
+        document.body.appendChild(link);
+        link.click();
+        window.URL.revokeObjectURL(url);
+    }
+</script>
+</body>
+</html>
